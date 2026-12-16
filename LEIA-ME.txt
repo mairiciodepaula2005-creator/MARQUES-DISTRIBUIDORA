@@ -1,77 +1,59 @@
-DISTRIBUIDORA MARQUES — ATUALIZAÇÃO DE 15/12/2026
+DISTRIBUIDORA MARQUES — FIREBASE EM PRODUÇÃO
 
-Abra index.html no navegador. Mantenha juntos os arquivos:
-  index.html
-  modulos-video.js / modulos-video.css
-  ajustes-gestao.js / ajustes-gestao.css
+Abra o endereço HTTPS publicado no GitHub Pages. A versão conectada não roda
+por duplo clique no index.html do Drive, pois usa módulos e serviços online.
 
-ALTERAÇÕES DESTA VERSÃO
-- Removidos do menu: Transportadoras, Ordens de serviço, Fiscal, Contratos e
-  Atendimentos. Os registros antigos não foram apagados.
-- Produtos > Dados > Grupo: botão Criar grupo. O grupo é cadastrado e selecionado
-  sem perder os dados preenchidos no produto.
-- Orçamento reorganizado em etapas, com resumo de valores, recálculo imediato
-  e layout para computador e celular.
-- Editar orçamento oferece Excluir orçamento, com confirmação. Se já convertido,
-  a exclusão preserva as vendas geradas, o estoque e o financeiro.
-- Configurações permite salvar nome fantasia, razão social, CNPJ, inscrição
-  estadual, telefone, e-mail e endereço da empresa.
-- Os dados da empresa aparecem no orçamento impresso e na Nota de venda,
-  acessível nos pedidos. Nota de venda é documento não fiscal, sem emissão NF-e.
-- Compromissos geram lembretes visíveis na tela enquanto o aplicativo estiver
-  aberto, na antecedência escolhida. O padrão para novos compromissos é 15 min;
-  pode ser alterado em Configurações e em cada agendamento.
-- Sem horário informado, a referência é 09:00. Verificação a cada 30 segundos
-  e ao retornar à janela. Avisos dispensados não reaparecem para a mesma ocorrência.
-  Compromissos concluídos ou cancelados não geram aviso.
+ACESSO
+Use o e-mail e a senha cadastrados no Firebase Authentication, não a antiga
+senha local. Não existe cadastro público de usuários na interface do site.
+Configurações permite alterar a senha com confirmação da senha atual.
+Cada conta tem sua própria base. Para acessar a mesma base em outro computador,
+use a mesma conta. Contas diferentes não compartilham registros automaticamente.
 
-FUNCIONALIDADES MANTIDAS
-Clientes, fornecedores e funcionários; produtos e serviços; grupos e unidades;
-endereços, contatos e crédito; agenda recorrente; orçamentos com vários itens,
-desconto, impressão e conversão em venda; pedidos com edição/exclusão; estoque,
-caixa, contas a pagar/receber, resumo mensal, relatórios e lembretes de reposição
-com mensagem pronta para WhatsApp.
+PROJETO
+marques-distribuidora, Spark gratuito, Firestore Standard (default), São Paulo.
+Modo Produção, sem regras de teste com prazo de 30 dias. Regras limitam acesso
+a accounts/{uid} somente ao usuário autenticado com esse UID.
+E-mail/senha e domínio GitHub foram confirmados; regras publicadas pelo console
+com confirmação humana, sem upgrade de faturamento.
 
-ARMAZENAMENTO
-Os registros, configurações e dispensas de lembretes ficam no navegador em uso.
-Fotos/anexos ficam no IndexedDB do navegador. O Drive guarda os arquivos do
-aplicativo, mas ainda não sincroniza os cadastros entre computadores.
-O JSON exportado inclui os dados da empresa e os registros, sem os arquivos de anexo.
-Não há Firebase, autenticação multiusuário, emissão fiscal ou integração bancária
-nesta versão. Não há aviso com o aplicativo fechado.
+DADOS
+A faixa no topo mostra se está salvando, salvo no Firebase ou com pendências.
+Os dados são enviados em transações versionadas. Conflitos entre dispositivos
+não sobrescrevem silenciosamente alterações: baixe pendências antes de recarregar.
+Falhas de conexão preservam pendências locais para a mesma conta.
+O aplicativo só abre os registros depois de autenticar e consultar o servidor.
 
-VALIDAÇÃO
-validar-sistema.cjs: regras anteriores de cadastro, estoque, crédito e orçamentos.
-testar-ajustes.cjs: menus, grupos dentro do produto, dados da empresa/documentos,
-exclusão segura de orçamentos, antecedência e recorrência dos avisos.
-Os testes usam somente dados em memória, sem alterar seus cadastros.
+MIGRAÇÃO
+A conta nova começa vazia, sem os antigos exemplos. Configurações oferece
+importar dados antigos deste mesmo navegador/endereço ou um JSON exportado na
+versão anterior. A importação exige confirmação e uma base vazia.
+Os dados antigos não são apagados. Senhas locais não são importadas no Firebase.
 
-A versão anterior foi preservada na pasta backups.
+FOTOS/ANEXOS
+Continuam neste navegador, separados por conta. Storage não foi ativado e nenhum
+plano pago foi habilitado. O JSON não inclui arquivos binários de anexos.
 
+RECURSOS DO SISTEMA
+Vendas, pedidos com edição/exclusão e nota de venda não fiscal, produtos, grupos,
+clientes, fornecedores, funcionários, serviços, estoque, contas, mensal,
+relatórios, orçamentos, dados da empresa/CNPJ e agenda com avisos na tela.
+Os avisos da agenda precisam do sistema aberto. A nota de venda não é NF-e.
 
-ACESSO POR SENHA — 15/12/2026
-No primeiro acesso neste navegador, crie e confirme sua senha (mínimo 10 caracteres).
-Não existe senha padrão no código ou no repositório.
-Configurações > Senha de acesso permite trocar a senha, informando a senha atual.
-O botão Sair encerra a sessão desta aba; a sessão também expira após 8 horas.
-A alteração de senha invalida sessões anteriores. Após 5 erros, há espera de 30s.
+ARQUIVOS
+Manter todos os JS/CSS e firebase-web-config.json junto de index.html.
+firebase-web-config.json contém configuração pública do aplicativo, não senha
+ou chave de serviço privada. Não publicar .env nem pasta backups.
+O .gitignore exclui backups e arquivos de ambiente.
 
-A credencial é guardada separadamente no localStorage, como hash PBKDF2 SHA-256
-com salt aleatório e 600.000 iterações. Não vai para o JSON dos cadastros.
-Referência técnica: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
-Os testes usam credenciais fictícias somente em memória e não configuram sua senha.
+LIMITES E TESTES
+Estado até 6 MiB dividido em blocos; o cache do navegador pode impor limite menor.
+Testes de sincronização, concorrência, Unicode, recuperação e persistência foram
+executados em memória; a confirmação ponta a ponta exige login manual no site,
+gravação legítima e recarregamento para verificar a leitura do Firebase.
+As fotos/anexos e o compartilhamento de base entre contas são etapas separadas.
 
-IMPORTANTE PARA A PUBLICAÇÃO
-Esse bloqueio é uma conveniência LOCAL, não autenticação de servidor.
-Cada navegador configura sua própria senha. A senha não é sincronizada no Drive
-nem transportada para outra origem ao publicar no GitHub Pages. A aplicação e o
-banco local não ficam criptografados. O código público pode ser lido por visitantes.
-Para proteger dados compartilhados e usuários do site publicado, integrar Firebase
-Authentication e regras de acesso do Firestore/Storage antes do uso em produção.
-Não há recuperação de senha por e-mail nesta fase local.
-
-ARQUIVOS NECESSÁRIOS ADICIONAIS
-app-core.js, acesso-engine.js, acesso-local.js, acesso-interface.js e acesso-local.css.
-Suba os arquivos juntos com index.html e os módulos/estilos já existentes.
-O código da aplicação é carregado após a entrada. Os cadastros existentes usam
-as mesmas chaves de armazenamento e não foram apagados.
+FONTES
+https://firebase.google.com/docs/auth/web/password-auth
+https://firebase.google.com/docs/firestore/manage-data/transactions
+https://firebase.google.com/docs/firestore/security/rules-conditions
