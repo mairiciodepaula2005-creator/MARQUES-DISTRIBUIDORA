@@ -1,0 +1,77 @@
+DISTRIBUIDORA MARQUES — ATUALIZAÇÃO DE 15/12/2026
+
+Abra index.html no navegador. Mantenha juntos os arquivos:
+  index.html
+  modulos-video.js / modulos-video.css
+  ajustes-gestao.js / ajustes-gestao.css
+
+ALTERAÇÕES DESTA VERSÃO
+- Removidos do menu: Transportadoras, Ordens de serviço, Fiscal, Contratos e
+  Atendimentos. Os registros antigos não foram apagados.
+- Produtos > Dados > Grupo: botão Criar grupo. O grupo é cadastrado e selecionado
+  sem perder os dados preenchidos no produto.
+- Orçamento reorganizado em etapas, com resumo de valores, recálculo imediato
+  e layout para computador e celular.
+- Editar orçamento oferece Excluir orçamento, com confirmação. Se já convertido,
+  a exclusão preserva as vendas geradas, o estoque e o financeiro.
+- Configurações permite salvar nome fantasia, razão social, CNPJ, inscrição
+  estadual, telefone, e-mail e endereço da empresa.
+- Os dados da empresa aparecem no orçamento impresso e na Nota de venda,
+  acessível nos pedidos. Nota de venda é documento não fiscal, sem emissão NF-e.
+- Compromissos geram lembretes visíveis na tela enquanto o aplicativo estiver
+  aberto, na antecedência escolhida. O padrão para novos compromissos é 15 min;
+  pode ser alterado em Configurações e em cada agendamento.
+- Sem horário informado, a referência é 09:00. Verificação a cada 30 segundos
+  e ao retornar à janela. Avisos dispensados não reaparecem para a mesma ocorrência.
+  Compromissos concluídos ou cancelados não geram aviso.
+
+FUNCIONALIDADES MANTIDAS
+Clientes, fornecedores e funcionários; produtos e serviços; grupos e unidades;
+endereços, contatos e crédito; agenda recorrente; orçamentos com vários itens,
+desconto, impressão e conversão em venda; pedidos com edição/exclusão; estoque,
+caixa, contas a pagar/receber, resumo mensal, relatórios e lembretes de reposição
+com mensagem pronta para WhatsApp.
+
+ARMAZENAMENTO
+Os registros, configurações e dispensas de lembretes ficam no navegador em uso.
+Fotos/anexos ficam no IndexedDB do navegador. O Drive guarda os arquivos do
+aplicativo, mas ainda não sincroniza os cadastros entre computadores.
+O JSON exportado inclui os dados da empresa e os registros, sem os arquivos de anexo.
+Não há Firebase, autenticação multiusuário, emissão fiscal ou integração bancária
+nesta versão. Não há aviso com o aplicativo fechado.
+
+VALIDAÇÃO
+validar-sistema.cjs: regras anteriores de cadastro, estoque, crédito e orçamentos.
+testar-ajustes.cjs: menus, grupos dentro do produto, dados da empresa/documentos,
+exclusão segura de orçamentos, antecedência e recorrência dos avisos.
+Os testes usam somente dados em memória, sem alterar seus cadastros.
+
+A versão anterior foi preservada na pasta backups.
+
+
+ACESSO POR SENHA — 15/12/2026
+No primeiro acesso neste navegador, crie e confirme sua senha (mínimo 10 caracteres).
+Não existe senha padrão no código ou no repositório.
+Configurações > Senha de acesso permite trocar a senha, informando a senha atual.
+O botão Sair encerra a sessão desta aba; a sessão também expira após 8 horas.
+A alteração de senha invalida sessões anteriores. Após 5 erros, há espera de 30s.
+
+A credencial é guardada separadamente no localStorage, como hash PBKDF2 SHA-256
+com salt aleatório e 600.000 iterações. Não vai para o JSON dos cadastros.
+Referência técnica: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+Os testes usam credenciais fictícias somente em memória e não configuram sua senha.
+
+IMPORTANTE PARA A PUBLICAÇÃO
+Esse bloqueio é uma conveniência LOCAL, não autenticação de servidor.
+Cada navegador configura sua própria senha. A senha não é sincronizada no Drive
+nem transportada para outra origem ao publicar no GitHub Pages. A aplicação e o
+banco local não ficam criptografados. O código público pode ser lido por visitantes.
+Para proteger dados compartilhados e usuários do site publicado, integrar Firebase
+Authentication e regras de acesso do Firestore/Storage antes do uso em produção.
+Não há recuperação de senha por e-mail nesta fase local.
+
+ARQUIVOS NECESSÁRIOS ADICIONAIS
+app-core.js, acesso-engine.js, acesso-local.js, acesso-interface.js e acesso-local.css.
+Suba os arquivos juntos com index.html e os módulos/estilos já existentes.
+O código da aplicação é carregado após a entrada. Os cadastros existentes usam
+as mesmas chaves de armazenamento e não foram apagados.

@@ -1,0 +1,45 @@
+const assert=require('node:assert/strict'),{webcrypto}=require('node:crypto');
+const {createEngine}=require('./acesso-engine.js');
+function memory(){const values=new Map();return {getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,String(value)),removeItem:key=>values.delete(key),values}}
+async function main(){
+ const local=memory(),session=memory();let now=1700000000000;
+ const engine=createEngine({local,session,crypto:webcrypto,now:()=>now});
+ const password='Senha de teste 2026!';const replacement='Outra senha de teste 2026!';
+ assert.equal(engine.configured(),false);assert.equal(engine.authenticated(),false);
+ await assert.rejects(engine.setup('curta','curta'),/10 caracteres/);
+ await assert.rejects(engine.setup(password,password+'x'),/não conferem/);
+ assert.equal(engine.configured(),false);
+ await engine.setup(password,password);assert.equal(engine.authenticated(),true);
+ const stored=local.getItem(engine.credentialKey),record=JSON.parse(stored);
+ assert.equal(record.iterations,600000);assert.equal(record.salt.length,32);assert.equal(record.hash.length,64);
+ assert.ok(!stored.includes(password));assert.equal(local.values.has('marques-demo-v1'),false);
+ await assert.rejects(engine.setup(password,password),/Já existe/);
+ console.log('OK primeiro acesso, confirmação, hash com salt e separação dos cadastros');
+ engine.logout();assert.equal(engine.authenticated(),false);
+ await assert.rejects(engine.login('errada'),/incorreta/);assert.equal(engine.authenticated(),false);
+ await engine.login(password);assert.equal(engine.authenticated(),true);
+ const anotherSession=memory(),other=createEngine({local,session:anotherSession,crypto:webcrypto,now:()=>now});
+ assert.equal(other.authenticated(),false);await other.login(password);assert.equal(other.authenticated(),true);
+ await assert.rejects(engine.changePassword('errada',replacement,replacement),/atual está incorreta/);
+ await assert.rejects(engine.changePassword(password,replacement,replacement+'x'),/não conferem/);
+ assert.equal(local.getItem(engine.credentialKey),stored);
+ await engine.changePassword(password,replacement,replacement);assert.equal(engine.authenticated(),true);assert.equal(other.authenticated(),false);
+ assert.notEqual(JSON.parse(local.getItem(engine.credentialKey)).salt,record.salt);
+ engine.logout();await assert.rejects(engine.login(password),/incorreta/);await engine.login(replacement);
+ console.log('OK entrar, sair, alterar senha e invalidar sessões antigas');
+ now+=8*60*60*1000+1;assert.equal(engine.authenticated(),false);
+ await assert.rejects(engine.changePassword(replacement,password,password),/Entre novamente/);
+ const limiter=createEngine({local,session:memory(),crypto:webcrypto,now:()=>now});
+ for(let i=0;i<5;i++)await assert.rejects(limiter.login('errada'),/incorreta/);
+ await assert.rejects(limiter.login(replacement),/Muitas tentativas/);now+=31000;await limiter.login(replacement);
+ console.log('OK expiração da sessão e espera após tentativas repetidas');
+ const brokenSession=memory();brokenSession.setItem=()=>{throw Error('armazenamento indisponível')};
+ const before=local.getItem(engine.credentialKey),broken=createEngine({local,session:brokenSession,crypto:webcrypto,now:()=>now});
+ const newLocal=memory(),newEngine=createEngine({local:newLocal,session:brokenSession,crypto:webcrypto,now:()=>now});
+ await assert.rejects(newEngine.setup(password,password),/Não foi possível salvar/);assert.equal(newEngine.configured(),false);
+ local.setItem('marques-demo-v1','{"sales":[{"id":99}]}');limiter.logout();
+ assert.equal(local.getItem('marques-demo-v1'),'{"sales":[{"id":99}]}');assert.equal(local.getItem(engine.credentialKey),before);
+ console.log('OK falha no armazenamento e preservação dos dados');
+ console.log('Testes de acesso concluídos com senhas fictícias apenas na memória.');
+}
+main().catch(error=>{console.error(error);process.exitCode=1});

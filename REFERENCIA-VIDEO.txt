@@ -1,0 +1,34 @@
+REFERÊNCIA OBSERVADA
+Arquivo: Video_2026-12-11_171310.mp4
+Duração: aproximadamente 2 minutos e 11 segundos.
+Análise visual; áudio não utilizado para as conclusões abaixo.
+
+00:00 — Painel: cartões brancos, saldo, receber/pagar hoje, recebidos/pagos do
+mês, gráficos de caixa/vendas, saldos bancários e agenda.
+00:12 — Formulário de compromisso: título, responsável, cliente, descrição,
+recorrência, data/hora, situação, antecedência, local e Google Agenda.
+00:25 — Lista de fornecedores: adicionar, mais ações, pesquisa, importar.
+00:30 — Lista de funcionários: nome, e-mail, telefone, acesso e ações.
+00:37 — Agenda mensal; opções mês, semana e dia.
+01:02 — Cliente: tipo/situação/nome/e-mail, telefones, FAX, site, responsável;
+endereços múltiplos, contatos, crédito, fotos, anexos, observações.
+01:15 — Menu de transportadoras; formulário completo não observado.
+01:22 — Produtos: adicionar, importações, exportar, ajustar em massa, etiquetas.
+01:24 — Produto/Dados: nome, código interno/barra, grupo, unidade e configurações.
+01:28 — Produto/Detalhes: ativo, venda avulsa/PDV, comissão, dimensões, descrição.
+01:30 — Produto/Valores: custo, despesas, acréscimo e preço utilizado.
+01:32 — Produto/Estoque: mínimo, máximo, quantidade atual.
+01:34 — Produto/Fiscal: benefício, NCM, CEST, origem, pesos, FCI, regras fiscais.
+01:46 — Etiquetas: lista vazia e criação de modelos; formulário não observado.
+01:52 — Grupos de produtos: lista, pesquisar, visualizar, editar e excluir.
+02:05 — Orçamentos de produtos: lista vazia, adicionar e descrição do fluxo de
+proposta/aprovação/conversão; o formulário e a conversão não foram demonstrados.
+
+SOMENTE NOMES VISÍVEIS NA BARRA LATERAL
+Ordens de serviços, Fiscal, Contratos, Atendimentos, Relatórios, Configurações.
+Isso não confirma seus formulários, validações, permissões ou integrações.
+
+A implementação de orçamentos/conversão, cadastros auxiliares e regras de negócio
+foi desenvolvida para o projeto Marques, com as limitações descritas em LEIA-ME.
+Não foram copiados os dados pessoais, nomes, contatos ou credenciais da conta
+exibida na gravação.
